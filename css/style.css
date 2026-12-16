@@ -1,0 +1,179 @@
+:root {
+  --bg-dark: #0d0d12;
+  --card-dark: #161622;
+  --accent-blue: #00d4ff;
+  --accent-lilac: #9d4edd;
+  --text-light: #f8f9fa;
+  --text-muted: #adb5bd;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: #09090d;
+  border-bottom: 2px solid var(--accent-lilac);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--accent-blue) !important;
+  letter-spacing: 1px;
+}
+
+.slogan {
+  color: var(--text-muted);
+  display: block;
+  margin-top: -5px;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #12121d 0%, #1f1135 100%);
+  padding: 3rem 1rem;
+  border-bottom: 1px solid #2a2a3d;
+}
+
+.hero h1 {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hero p {
+  color: var(--accent-blue);
+  font-size: 1.1rem;
+}
+
+/* PESTAÑAS (TABS) */
+.nav-pills .nav-link {
+  color: var(--text-light);
+  background-color: var(--card-dark);
+  border: 1px solid #2d2d44;
+  margin: 0 5px;
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.nav-pills .nav-link:hover {
+  border-color: var(--accent-blue);
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(90deg, var(--accent-lilac), var(--accent-blue));
+  color: #000;
+  border: none;
+}
+
+/* TARJETAS DE PRODUCTOS */
+.product-card {
+  background-color: var(--card-dark);
+  border: 1px solid #2a2a3d;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 212, 255, 0.15);
+  border-color: var(--accent-blue);
+}
+
+.product-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background-color: #1f1f2e;
+}
+
+.product-body {
+  padding: 1.25rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-lilac);
+  font-weight: 700;
+}
+
+.product-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 5px 0;
+  color: #fff;
+}
+
+.product-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--accent-blue);
+  margin-bottom: 15px;
+}
+
+/* BOTÓN WHATSAPP */
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #000;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1ebe57;
+  color: #000;
+}
+
+/* FORMULARIO ADMIN */
+.admin-box {
+  background-color: var(--card-dark);
+  border: 1px solid var(--accent-lilac);
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+.form-control, .form-select {
+  background-color: #0d0d12;
+  border: 1px solid #34344e;
+  color: #fff;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #0d0d12;
+  border-color: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 0 0 0.25rem rgba(0, 212, 255, 0.25);
+}
+
+/* FOOTER */
+.footer {
+  margin-top: auto;
+  background-color: #09090d;
+  border-top: 1px solid #2a2a3d;
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--text-muted);
+}

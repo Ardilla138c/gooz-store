@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gooz Store | Catálogo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center">
+        <img src="img/logo-gooz.png" alt="Gooz Store" height="45" class="me-2" onerror="this.style.display='none'">
+        <div>
+          <div class="navbar-brand">Gooz Store</div>
+          <small class="slogan">Hogar, Ropa y Accesorios</small>
+        </div>
+      </div>
+      <a href="https://wa.me/59170763090" target="_blank" class="btn btn-outline-info btn-sm">
+        WhatsApp: 70763090
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero text-center">
+    <div class="container">
+      <h1>Catálogo Gooz Store</h1>
+      <p>Explora nuestras categorías y pide directo por WhatsApp</p>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS DE CATEGORÍAS -->
+  <main class="container my-5">
+    <ul class="nav nav-pills justify-content-center mb-4" id="categoriasTab">
+      <li class="nav-item">
+        <button class="nav-link active" onclick="filtrarCategoria('todos', this)">Todos</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" onclick="filtrarCategoria('Hogar', this)">Artículos del Hogar</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" onclick="filtrarCategoria('Ropa', this)">Ropa</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" onclick="filtrarCategoria('Accesorios', this)">Accesorios</button>
+      </li>
+    </ul>
+
+    <!-- CONTENEDOR DE PRODUCTOS -->
+    <div class="row g-4" id="contenedor-productos"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 ardillacmzr - Cochabamba, Bolivia
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://ikykvwrylwppbustuwks.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_lEcSp8Q7dc1j4ByjBocn2g_iOkFcrv_";
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let todosLosProductos = [];
+    let categoriaActual = 'todos';
+
+    async function cargarProductos() {
+      const contenedor = document.getElementById('contenedor-productos');
+      contenedor.innerHTML = '<p class="text-center text-muted">Cargando catálogo...</p>';
+
+      const { data, error } = await db
+        .from('productos')
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (error) {
+        contenedor.innerHTML = `<p class="text-center text-danger">No se pudieron cargar los productos: ${error.message}</p>`;
+        return;
+      }
+
+      todosLosProductos = data || [];
+      renderizarFiltrados();
+    }
+
+    function renderizarFiltrados() {
+      const lista = categoriaActual === 'todos'
+        ? todosLosProductos
+        : todosLosProductos.filter(p => p.categoria === categoriaActual);
+
+      mostrarProductos(lista);
+    }
+
+    function mostrarProductos(lista) {
+      const contenedor = document.getElementById('contenedor-productos');
+      contenedor.innerHTML = '';
+
+      if (lista.length === 0) {
+        contenedor.innerHTML = '<p class="text-center text-muted">No hay productos en esta categoría aún.</p>';
+        return;
+      }
+
+      lista.forEach(prod => {
+        const mensaje = `Hola Gooz Store! Me interesa el producto: *${prod.nombre}* (Bs. ${prod.precio}). ¿Tienen disponibilidad?`;
+        const linkWhatsApp = `https://wa.me/59170763090?text=${encodeURIComponent(mensaje)}`;
+
+        const card = `
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="product-card">
+              <img src="${prod.imagen_url}" alt="${prod.nombre}" class="product-img">
+              <div class="product-body">
+                <div>
+                  <span class="product-category">${prod.categoria}</span>
+                  <h3 class="product-title">${prod.nombre}</h3>
+                  <div class="product-price">Bs. ${prod.precio}</div>
+                </div>
+                <a href="${linkWhatsApp}" target="_blank" class="btn btn-whatsapp">
+                  📲 Pedir por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        contenedor.innerHTML += card;
+      });
+    }
+
+    function filtrarCategoria(cat, boton) {
+      categoriaActual = cat;
+      document.querySelectorAll('#categoriasTab .nav-link').forEach(btn => btn.classList.remove('active'));
+      boton.classList.add('active');
+      renderizarFiltrados();
+    }
+
+    cargarProductos();
+  </script>
+</body>
+</html>
